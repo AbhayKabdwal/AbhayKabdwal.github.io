@@ -1,9 +1,28 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const navigation = ['about', 'research', 'publications', 'education', 'projects', 'honors', 'service', 'news', 'contact'];
+const navigation = ['about', 'research', 'publications', 'education', 'projects', 'honors', 'skills', 'contact'];
 
 function Prompt({ children }) {
   return <p className="prompt"><b>abhay@iitd</b>:~$ <span>{children}</span></p>;
+}
+
+const EMAIL = 'abhaykabdwal@gmail.com';
+
+function EmailLink() {
+  const [copied, setCopied] = useState(false);
+  function copy(event) {
+    event.preventDefault();
+    const done = () => { setCopied(true); setTimeout(() => setCopied(false), 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(EMAIL).then(done).catch(() => {});
+    } else {
+      const area = document.createElement('textarea');
+      area.value = EMAIL; document.body.appendChild(area); area.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* noop */ }
+      document.body.removeChild(area);
+    }
+  }
+  return <a href={`mailto:${EMAIL}`} onClick={copy} title="Copy email to clipboard">{copied ? 'copied!' : 'email'}</a>;
 }
 
 function useReveal(id, onActive) {
@@ -69,13 +88,14 @@ function CommandLine() {
   const [value, setValue] = useState('');
   const [response, setResponse] = useState('');
   const destinations = Object.fromEntries(navigation.map((item) => [item, `#${item}`]));
-  const external = { github: 'https://github.com/AbhayKabdwal', linkedin: 'https://www.linkedin.com/in/abhaykabdwal', youtube: 'https://www.youtube.com/@doctor_innovator', email: 'mailto:abhaykabdwal@gmail.com' };
+  const external = { github: 'https://github.com/AbhayKabdwal', linkedin: 'https://www.linkedin.com/in/abhaykabdwal', youtube: 'https://www.youtube.com/@doctor_innovator' };
   function run(event) {
     if (event.key !== 'Enter') return;
     const command = value.trim().toLowerCase().replace(/^(cd|open|cat|ls)\s+/, '');
     setValue('');
-    if (!command || command === 'help') setResponse(`commands: ${[...navigation, ...Object.keys(external), 'clear'].join(', ')}`);
+    if (!command || command === 'help') setResponse(`commands: ${[...navigation, ...Object.keys(external), 'email', 'clear'].join(', ')}`);
     else if (command === 'clear') setResponse('');
+    else if (command === 'email') { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(EMAIL).catch(() => {}); setResponse(`copied ${EMAIL} to clipboard`); }
     else if (destinations[command]) { setResponse(`jumping to ${command}…`); window.location.hash = destinations[command]; }
     else if (external[command]) { setResponse(`opening ${command}…`); window.open(external[command], '_blank', 'noopener'); }
     else setResponse(`command not found: ${command}. Type help.`);
@@ -103,7 +123,6 @@ export default function App() {
       <Section id="research" number="01" command="cat research.md" title="Research" onActive={setActive}>
         <p className="abstract"><b>Abstract.</b> My work sits at the intersection of privacy, networking and security. Two projects are active.</p>
         <div className="research-grid"><article className="research-card"><div className="card-index">PROJECT 01</div><h3>Attacks on the Nym mixnet <em>active</em></h3><p>Analysing attacks on Nym, a mixnet that hides who talks to whom, including traffic analysis.</p></article><article className="research-card"><div className="card-index">PROJECT 02</div><h3>Auditing browser-extension VPNs <em>active</em></h3><p>Building an audit system to check what VPN browser extensions do with user traffic.</p></article></div>
-        <div className="keywords">{['mixnets', 'anonymous communication', 'VPNs', 'traffic analysis', 'privacy', 'cryptography', 'quantum ML'].map((item) => <span key={item}>{item}</span>)}</div>
       </Section>
 
       <Section id="publications" number="02" command="ls publications/" title="Publications" onActive={setActive}><pre className="bib">% references.bib{`\n`}% 0 entries. Work on the projects above is in progress,{`\n`}% Stay tuned publications will be coming soon and fast.</pre></Section>
@@ -125,11 +144,9 @@ export default function App() {
 
       <Section id="honors" number="05" command="cat honors.txt" title="Honors and Awards" onActive={setActive}><Entry date="2025" title="UGC NET, Junior Research Fellowship">Qualified at the 99.89 percentile.</Entry><Entry date="2025, 2026" title="GATE, Computer Science and Engineering">Qualified in both years.</Entry><Entry date="2016 - 2019" title="National-level Yoga">Four times at the NVS National Games, and twice at the SGFI games representing NVS as a state.</Entry></Section>
 
-      <Section id="service" number="06" command="cat service.txt" title="Service, Teaching and Skills" onActive={setActive}><Entry date="2024 -" title="Website Committee Member" meta="Department of Computer Science, University of Delhi">Maintain and update the department website.</Entry><Entry date="2022 - 2024" title="YouTube Videos">Video lectures that simplify core computer science topics. <a href="https://www.youtube.com/@doctor_innovator">[channel]</a></Entry><Entry date="Skills"><div className="skills">{['Python', 'C++', 'JavaScript', 'Git', 'Linux', 'LaTeX', 'Flask', 'HTML/CSS', 'DBMS'].map((item) => <span key={item}>{item}</span>)}</div></Entry><Entry date="Courses">Machine Learning Specialization, deeplearning.ai (Coursera).</Entry><Entry date="Off duty">Chess, calisthenics, gym, open source and tech blogging.</Entry></Section>
+      <Section id="skills" number="06" command="cat skills.txt" title="Skills" onActive={setActive}><Entry date="2024 -" title="Website Committee Member" meta="Department of Computer Science, University of Delhi">Maintain and update the department website.</Entry><Entry date="2022 - 2024" title="YouTube Videos">Video lectures that simplify core computer science topics. <a href="https://www.youtube.com/@doctor_innovator">[channel]</a></Entry><Entry date="Skills"><div className="skills">{['Python', 'C++', 'JavaScript', 'Git', 'Linux', 'LaTeX', 'Flask', 'HTML/CSS', 'DBMS'].map((item) => <span key={item}>{item}</span>)}</div></Entry><Entry date="Courses">Machine Learning Specialization, deeplearning.ai (Coursera).</Entry><Entry date="Off duty">Chess, calisthenics, gym, open source and tech blogging.</Entry></Section>
 
-      <Section id="news" number="07" command="tail news.log" title="News" onActive={setActive}><div className="news-list"><p><span>Jul 2026</span>Joined IIT Delhi as a PhD scholar in CSE.</p><p><span>2026</span>Qualified GATE 2026 (CSE). Completed MSc at University of Delhi.</p><p><span>2025</span>Qualified UGC NET JRF at the 99.89 percentile, and GATE 2025 (CSE).</p></div></Section>
-
-      <Section id="contact" number="08" command="contact --all" title="Contact" onActive={setActive}><p className="affiliation">Department of Computer Science and Engineering, IIT Delhi, New Delhi, India</p><div className="contact-links"><a href="mailto:abhaykabdwal@gmail.com">email</a><a href="https://github.com/AbhayKabdwal">github</a><a href="https://www.linkedin.com/in/abhaykabdwal">linkedin</a><a href="https://www.youtube.com/@doctor_innovator">youtube</a><a href="/Resume_Abhay.pdf">cv.pdf</a></div><CommandLine /></Section>
+      <Section id="contact" number="07" command="contact --all" title="Contact" onActive={setActive}><p className="affiliation">Department of Computer Science and Engineering, IIT Delhi, New Delhi, India</p><div className="contact-links"><EmailLink /><a href="https://github.com/AbhayKabdwal">github</a><a href="https://www.linkedin.com/in/abhaykabdwal">linkedin</a><a href="https://www.youtube.com/@doctor_innovator">youtube</a><a href="/Resume_Abhay.pdf">cv.pdf</a></div><CommandLine /></Section>
       <Prompt><span className="cursor" /></Prompt>
     </main>
     <footer><span>© 2026 Abhay Kabdwal · IIT Delhi · Last updated October 2026</span><span>pdflatex: 0 errors, 0 warnings</span></footer>
