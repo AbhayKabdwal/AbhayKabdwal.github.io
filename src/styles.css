@@ -7,6 +7,7 @@
   --surface: #0c120e;
   --line: #18241c;
   --line-strong: #263a2c;
+  --heading: #ffffff;
   --text: #dbe6de;
   --text-soft: #b9c7bd;
   --muted: #7f9185;
@@ -35,6 +36,7 @@
   --surface: #e9ece1;
   --line: #d8ddcc;
   --line-strong: #bcc6a9;
+  --heading: #141815;
   --text: #1e271f;
   --text-soft: #3a473b;
   --muted: #515e50;
@@ -193,22 +195,38 @@ main { padding: 48px var(--gutter) 48px; }
   gap: 14px;
   flex-wrap: wrap;
   margin: 14px 0 0;
-  color: var(--text);
+  color: var(--heading);
   font: 600 clamp(26px, 4.5vw, 33px)/1.15 var(--serif);
   letter-spacing: -.01em;
 }
+/* Tier 1 — the page's main heading, anchored by a strong rule. */
+.page-title {
+  font-size: clamp(28px, 5vw, 36px);
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--line-strong);
+}
 .sec-num, h2 > span:first-child {
+  align-self: center;
+  padding: 2px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
   color: var(--accent);
-  font: 12px var(--mono);
+  font: 11px var(--mono);
   letter-spacing: .04em;
-  opacity: .85;
+  opacity: .9;
   text-shadow: var(--glow-text);
 }
 .lead { max-width: 64ch; margin: 16px 0 0; color: var(--text-soft); font: 17px/1.7 var(--serif); }
 
-/* Sub-sections within a page */
-.subsection { margin-top: 64px; }
-.subsection h2 { font-size: clamp(22px, 3.5vw, 26px); margin-top: 10px; margin-bottom: 26px; }
+/* Sub-sections within a page — Tier 2 section headers, each a divider. */
+.subsection { margin-top: 60px; }
+.subsection h2 {
+  font-size: clamp(20px, 3vw, 23px);
+  margin-top: 10px;
+  margin-bottom: 24px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--line);
+}
 
 /* Intro / hero */
 .manual {
@@ -301,9 +319,9 @@ h1 {
 .card-index { margin-bottom: 12px; color: var(--faint); font-size: 11px; letter-spacing: .12em; }
 .research-card h3 {
   display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
-  margin: 0; color: var(--text); font: 600 18px/1.35 var(--serif);
+  margin: 0; color: var(--heading); font: 600 18px/1.35 var(--serif);
 }
-.research-card p { margin: 10px 0 0; color: var(--text-soft); font: 15.5px/1.65 var(--serif); }
+.research-card p { margin: 10px 0 0; color: var(--text-soft); font: 15.5px/1.7 var(--serif); }
 .research-card h3 em, .entry-meta em {
   flex: none;
   padding: 1px 8px;
@@ -344,9 +362,9 @@ h1 {
 .entry:first-of-type { border-top: 0; padding-top: 4px; }
 .entry-date { padding-top: 4px; color: var(--date); font-size: 12px; line-height: 1.6; }
 .entry-date i { margin-right: 6px; color: var(--faint); font-style: normal; }
-.entry h3 { margin: 0; color: var(--text); font: 600 18px/1.4 var(--serif); }
-.entry-meta { margin-top: 4px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
-.entry-description { margin: 6px 0 0; color: var(--text-soft); font: 16px/1.65 var(--serif); }
+.entry h3 { margin: 0; color: var(--heading); font: 600 17px/1.4 var(--serif); }
+.entry-meta { margin-top: 5px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.entry-description { margin: 8px 0 0; color: var(--text-soft); font: 15.5px/1.7 var(--serif); }
 .entry-body .skills { margin-top: 10px; }
 
 /* Contact */
@@ -433,9 +451,9 @@ footer {
   nav a { flex: 0 0 auto; padding: 8px 0; font-size: 13px; }
 
   .page-head { margin-bottom: 22px; }
-  .page-title, h2 { font-size: clamp(23px, 7vw, 28px); }
-  .subsection { margin-top: 42px; }
-  .subsection h2 { margin-bottom: 20px; }
+  .page-title { font-size: clamp(26px, 7.5vw, 31px); padding-bottom: 13px; }
+  .subsection { margin-top: 44px; }
+  .subsection h2 { font-size: clamp(20px, 5.4vw, 22px); margin-bottom: 20px; }
   .lead { font-size: 16px; }
 
   .manual { margin-bottom: 26px; font-size: 10px; }
