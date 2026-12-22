@@ -72,6 +72,8 @@
 * { box-sizing: border-box; }
 img { max-width: 100%; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* Keep the skip-link jump (and any in-page anchor) clear of the sticky header. */
+#main { scroll-margin-top: 96px; }
 
 body {
   margin: 0;
@@ -395,42 +397,74 @@ footer {
   font-size: 11.5px;
 }
 
-/* Tablet */
+/* Tablet / small laptop */
+@media (max-width: 900px) {
+  :root { --maxw: 100%; }
+  .window { width: min(100% - 40px, 820px); margin: 28px auto; }
+}
+
 @media (max-width: 760px) {
   :root { --gutter: 28px; }
   .window { width: 100%; margin: 0; border-width: 0 0 1px; border-radius: 0; }
-  .hero { grid-template-columns: 168px 1fr; gap: 28px; }
+  main { padding: 36px var(--gutter) 40px; }
+  .hero { grid-template-columns: 180px 1fr; gap: 30px; }
+  .subsection { margin-top: 52px; }
+  .subsection h2 { margin-bottom: 22px; }
+  .bio { margin-top: 36px; }
   .research-grid { grid-template-columns: 1fr; }
-  .entry { grid-template-columns: 100px 1fr; gap: 18px; }
+  .entry { grid-template-columns: 112px 1fr; gap: 20px; }
 }
 
 /* Phone */
 @media (max-width: 560px) {
   :root { --gutter: 18px; }
   .window { min-height: 100dvh; }
-  main { padding-left: max(var(--gutter), env(safe-area-inset-left)); padding-right: max(var(--gutter), env(safe-area-inset-right)); }
+  main {
+    padding-top: max(26px, env(safe-area-inset-top));
+    padding-bottom: 36px;
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+  .titlebar { height: 40px; gap: 7px; }
   .path { text-align: left; font-size: 11.5px; }
-  nav { justify-content: flex-start; flex-wrap: nowrap; gap: 18px; padding: 0 14px 10px; overflow-x: auto; scrollbar-width: none; }
+  nav { justify-content: flex-start; flex-wrap: nowrap; gap: 20px; padding: 0 var(--gutter) 10px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   nav::-webkit-scrollbar { display: none; }
-  nav a { flex: 0 0 auto; padding: 8px 0; }
-  .manual { margin-bottom: 28px; font-size: 10px; }
+  nav a { flex: 0 0 auto; padding: 8px 0; font-size: 13px; }
+
+  .page-head { margin-bottom: 22px; }
+  .page-title, h2 { font-size: clamp(23px, 7vw, 28px); }
+  .subsection { margin-top: 42px; }
+  .subsection h2 { margin-bottom: 20px; }
+  .lead { font-size: 16px; }
+
+  .manual { margin-bottom: 26px; font-size: 10px; }
   .manual span:nth-child(2) { display: none; }
-  .hero { grid-template-columns: 1fr; gap: 24px; }
-  .portrait-frame { width: 176px; max-width: 176px; margin-inline: auto 0; }
+  .hero { grid-template-columns: 1fr; gap: 22px; }
+  .portrait-frame { justify-self: start; width: 168px; max-width: 168px; margin-inline: 0; }
   .portrait-frame::after { inset: 7px -7px -7px 7px; }
-  .research-card h3 { flex-direction: column; gap: 6px; }
-  .entry { grid-template-columns: 1fr; gap: 4px; }
+  h1 { font-size: clamp(36px, 11vw, 46px); }
+  .bio { margin-top: 30px; font-size: 17px; }
+
+  .research-card { padding: 20px; }
+  .research-card h3 { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .abstract { font-size: 16px; }
+
+  .entry { grid-template-columns: 1fr; gap: 3px; padding: 16px 0; }
   .entry-date { padding-top: 0; }
+
   .command-box { grid-template-columns: 1fr; padding: 14px 16px; }
   .command-box label { display: none; }
   .command-box input { font-size: 16px; }
   .command-response { grid-column: 1; }
-  .contact-links a { padding: 6px 12px; }
+  .contact-links { gap: 10px; }
+  .contact-links a { padding: 8px 14px; }
   footer { flex-direction: column; gap: 4px; }
 }
 
 @media (max-width: 360px) {
   .theme-text { display: none; }
+  .path { font-size: 11px; }
+  nav { gap: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

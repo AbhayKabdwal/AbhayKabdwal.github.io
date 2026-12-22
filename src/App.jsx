@@ -35,8 +35,10 @@ export default function App() {
     window.scrollTo(0, 0);
     setAnnounce(`${titles[pathname] || 'Page'} — loaded`);
     // Move focus to the content region on navigation (skip the first load).
+    // preventScroll keeps our scrollTo(0, 0) from being overridden, which would
+    // otherwise tuck the page heading under the sticky header.
     if (didMount.current && mainRef.current) {
-      mainRef.current.focus();
+      mainRef.current.focus({ preventScroll: true });
     }
     didMount.current = true;
   }, [pathname]);
