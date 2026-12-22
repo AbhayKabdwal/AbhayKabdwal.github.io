@@ -1,6 +1,32 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 export const EMAIL = 'abhaykabdwal.work@gmail.com';
+const SITE = 'https://abhaykabdwal.github.io';
+
+function upsertMeta(attr, key, value) {
+  let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+  if (!el) { el = document.createElement('meta'); el.setAttribute(attr, key); document.head.appendChild(el); }
+  el.setAttribute('content', value);
+}
+
+// Per-page document title, description, canonical and social tags.
+export function Seo({ title, description, path = '/' }) {
+  useEffect(() => {
+    const url = SITE + path;
+    document.title = title;
+    upsertMeta('name', 'description', description);
+    upsertMeta('property', 'og:title', title);
+    upsertMeta('property', 'og:description', description);
+    upsertMeta('property', 'og:url', url);
+    upsertMeta('name', 'twitter:title', title);
+    upsertMeta('name', 'twitter:description', description);
+    let link = document.head.querySelector('link[rel="canonical"]');
+    if (!link) { link = document.createElement('link'); link.setAttribute('rel', 'canonical'); document.head.appendChild(link); }
+    link.setAttribute('href', url);
+  }, [title, description, path]);
+  return null;
+}
 
 export function Prompt({ children }) {
   return <p className="prompt"><b>abhay@iitd</b>:~$ <span>{children}</span></p>;
@@ -105,9 +131,10 @@ export function TypeLine() {
 
 // Terminal command box — type a page name to jump, or a link name to open.
 export function CommandLine() {
+  const navigate = useNavigate();
   const [value, setValue] = useState('');
   const [response, setResponse] = useState('');
-  const routes = { about: '#/', research: '#/research', background: '#/background', skills: '#/skills', contact: '#/contact' };
+  const routes = { about: '/', research: '/research', background: '/background', skills: '/skills', contact: '/contact' };
   const external = { github: 'https://github.com/AbhayKabdwal', linkedin: 'https://www.linkedin.com/in/abhaykabdwal', youtube: 'https://www.youtube.com/@doctor_innovator' };
   function run(event) {
     if (event.key !== 'Enter') return;
@@ -124,7 +151,7 @@ export function CommandLine() {
       root.setAttribute('data-theme', nextTheme);
       try { localStorage.setItem('theme', nextTheme); } catch (e) { /* noop */ }
       setResponse(`switched to ${nextTheme} mode`);
-    } else if (routes[command]) { setResponse(`jumping to ${command}…`); window.location.hash = routes[command]; }
+    } else if (routes[command]) { setResponse(`jumping to ${command}…`); navigate(routes[command]); }
     else if (external[command]) { setResponse(`opening ${command}…`); window.open(external[command], '_blank', 'noopener'); }
     else setResponse(`command not found: ${command}. Type help.`);
   }

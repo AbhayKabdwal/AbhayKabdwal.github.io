@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeToggle } from './components.jsx';
 import About from './pages/About.jsx';
@@ -16,19 +16,34 @@ const nav = [
 ];
 
 const paths = { '/': 'about', '/research': 'research', '/background': 'background', '/skills': 'skills', '/contact': 'contact' };
-
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
-  return null;
-}
+const titles = {
+  '/': 'About',
+  '/research': 'Research & Publications',
+  '/background': 'Education, Projects & Honors',
+  '/skills': 'Skills',
+  '/contact': 'Contact',
+};
 
 export default function App() {
   const { pathname } = useLocation();
   const cwd = paths[pathname] || 'about';
+  const mainRef = useRef(null);
+  const didMount = useRef(false);
+  const [announce, setAnnounce] = useState('');
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    setAnnounce(`${titles[pathname] || 'Page'} — loaded`);
+    // Move focus to the content region on navigation (skip the first load).
+    if (didMount.current && mainRef.current) {
+      mainRef.current.focus();
+    }
+    didMount.current = true;
+  }, [pathname]);
+
   return (
     <div className="window">
-      <ScrollToTop />
+      <a className="skip-link" href="#main">Skip to content</a>
       <header>
         <div className="titlebar">
           <span className="dot red" /><span className="dot amber" /><span className="dot green" />
@@ -45,7 +60,8 @@ export default function App() {
         </nav>
       </header>
 
-      <main key={pathname} className="fade-in">
+      <main id="main" ref={mainRef} tabIndex={-1} key={pathname}
+        className="fade-in" aria-label={titles[pathname]}>
         <Routes>
           <Route path="/" element={<About />} />
           <Route path="/research" element={<Research />} />
@@ -60,6 +76,8 @@ export default function App() {
         <span>© 2026 Abhay Kabdwal · IIT Delhi · Last updated December 2026</span>
         <span>pdflatex: 0 errors, 0 warnings</span>
       </footer>
+
+      <div className="sr-only" role="status" aria-live="polite">{announce}</div>
     </div>
   );
 }

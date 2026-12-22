@@ -1,11 +1,16 @@
 import React from 'react';
-import { PageHeader, Prompt } from '../components.jsx';
+import { PageHeader, Prompt, Seo } from '../components.jsx';
 
 const keywords = ['mixnets', 'anonymous communication', 'VPNs', 'traffic analysis', 'privacy', 'cryptography', 'quantum ML'];
 
 export default function Research() {
   return (
     <div className="page">
+      <Seo
+        title="Research & Publications · Abhay Kabdwal"
+        description="Active research on attacks against the Nym mixnet and auditing browser-extension VPNs, at IIT Delhi's Advanced Networks Lab."
+        path="/research"
+      />
       <PageHeader
         command="cat research.md"
         number="01"

@@ -1,9 +1,14 @@
 import React from 'react';
-import { PageHeader, EmailLink, CommandLine } from '../components.jsx';
+import { PageHeader, EmailLink, CommandLine, Seo } from '../components.jsx';
 
 export default function Contact() {
   return (
     <div className="page">
+      <Seo
+        title="Contact · Abhay Kabdwal"
+        description="Get in touch with Abhay Kabdwal — email, GitHub, LinkedIn and YouTube. Department of Computer Science and Engineering, IIT Delhi."
+        path="/contact"
+      />
       <PageHeader
         command="contact --all"
         number="04"

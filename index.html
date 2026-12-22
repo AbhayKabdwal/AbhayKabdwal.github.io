@@ -4,6 +4,20 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#040705" />
+
+    <!-- Restore the path encoded by 404.html's SPA redirect (GitHub Pages). -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+
+    <!-- Theme: set before paint to avoid a flash. -->
     <script>
       (function () {
         try {
@@ -17,8 +31,60 @@
         }
       })();
     </script>
-    <meta name="description" content="Abhay Kabdwal, PhD scholar in Computer Science and Engineering at IIT Delhi. Research on mixnets, VPN auditing and anonymity systems." />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://abhaykabdwal.github.io/" />
+
     <title>Abhay Kabdwal | Privacy and Anonymity Systems</title>
+    <meta name="description" content="Abhay Kabdwal, PhD scholar in Computer Science and Engineering at IIT Delhi. Research on mixnets, VPN auditing and anonymity systems." />
+    <meta name="author" content="Abhay Kabdwal" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abhay Kabdwal" />
+    <meta property="og:title" content="Abhay Kabdwal | Privacy and Anonymity Systems" />
+    <meta property="og:description" content="PhD scholar at IIT Delhi researching mixnets, VPN auditing and anonymity systems." />
+    <meta property="og:url" content="https://abhaykabdwal.github.io/" />
+    <meta property="og:image" content="https://abhaykabdwal.github.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abhay Kabdwal — PhD scholar, privacy and anonymity systems, IIT Delhi" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Abhay Kabdwal | Privacy and Anonymity Systems" />
+    <meta name="twitter:description" content="PhD scholar at IIT Delhi researching mixnets, VPN auditing and anonymity systems." />
+    <meta name="twitter:image" content="https://abhaykabdwal.github.io/og-image.png" />
+
+    <!-- Structured data: Person -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abhay Kabdwal",
+        "jobTitle": "PhD Scholar",
+        "url": "https://abhaykabdwal.github.io/",
+        "image": "https://abhaykabdwal.github.io/og-image.png",
+        "description": "PhD scholar in Computer Science and Engineering at IIT Delhi researching mixnets, VPN auditing and anonymity systems.",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Indian Institute of Technology Delhi"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "University of Delhi" },
+          { "@type": "CollegeOrUniversity", "name": "Banaras Hindu University" }
+        ],
+        "knowsAbout": [
+          "Privacy", "Anonymous communication", "Mixnets", "Tor", "VPNs",
+          "Traffic analysis", "Cryptography", "Quantum machine learning"
+        ],
+        "sameAs": [
+          "https://github.com/AbhayKabdwal",
+          "https://www.linkedin.com/in/abhaykabdwal",
+          "https://www.youtube.com/@doctor_innovator"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,9 +1,14 @@
 import React from 'react';
-import { PageHeader, Prompt, Entry } from '../components.jsx';
+import { PageHeader, Prompt, Entry, Seo } from '../components.jsx';
 
 export default function Background() {
   return (
     <div className="page">
+      <Seo
+        title="Education, Projects & Honors · Abhay Kabdwal"
+        description="Abhay Kabdwal's education (IIT Delhi, University of Delhi, BHU), past research projects, and honors including UGC NET JRF and GATE."
+        path="/background"
+      />
       <PageHeader
         command="cat background.txt"
         number="02"
