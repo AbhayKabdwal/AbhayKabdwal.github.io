@@ -11,7 +11,7 @@ function upsertMeta(attr, key, value) {
 }
 
 // Per-page document title, description, canonical and social tags.
-export function Seo({ title, description, path = '/' }) {
+export function Seo({ title, description, path = '/', noindex = false }) {
   useEffect(() => {
     const url = SITE + path;
     document.title = title;
@@ -24,7 +24,14 @@ export function Seo({ title, description, path = '/' }) {
     let link = document.head.querySelector('link[rel="canonical"]');
     if (!link) { link = document.createElement('link'); link.setAttribute('rel', 'canonical'); document.head.appendChild(link); }
     link.setAttribute('href', url);
-  }, [title, description, path]);
+
+    const robots = document.head.querySelector('meta[name="robots"]');
+    if (noindex) {
+      upsertMeta('name', 'robots', 'noindex');
+    } else if (robots) {
+      robots.remove();
+    }
+  }, [title, description, path, noindex]);
   return null;
 }
 
@@ -126,7 +133,12 @@ export function TypeLine() {
     timer = setTimeout(tick, 350);
     return () => { cancelled = true; clearTimeout(timer); };
   }, []);
-  return <div className="role">{line}</div>;
+  return (
+    <div className="role">
+      <span className="role-text" aria-hidden="true">{line}</span>
+      <span className="sr-only">Researcher in privacy and anonymity systems · PhD scholar at IIT Delhi</span>
+    </div>
+  );
 }
 
 // Terminal command box — type a page name to jump, or a link name to open.

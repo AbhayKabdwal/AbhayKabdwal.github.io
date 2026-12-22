@@ -37,8 +37,8 @@
   --line-strong: #bcc6a9;
   --text: #1e271f;
   --text-soft: #3a473b;
-  --muted: #607060;
-  --faint: #98a592;
+  --muted: #515e50;
+  --faint: #5f6d5d;
   --accent: #1c7a49;
   --accent-ink: #176138;
   --accent-dim: #1c7a4914;
@@ -46,7 +46,7 @@
   --glow-text: none;
   --glow-soft: none;
   --link: #1a6a83;
-  --date: #8a6324;
+  --date: #7a571f;
   --selection: #cfe6d6;
   --selection-text: #16351f;
   --body-glow: radial-gradient(900px 520px at 50% -180px, #1c7a4916, transparent 70%);
@@ -230,6 +230,7 @@ main { padding: 48px var(--gutter) 48px; }
   border-radius: 4px;
   z-index: -1;
 }
+.portrait-frame picture { display: block; }
 .portrait-frame img {
   display: block;
   width: 100%;

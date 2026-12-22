@@ -15,7 +15,11 @@ export default function About() {
 
       <section className="hero">
         <div className="portrait-frame">
-          <img src="/Abhay.png" alt="Abhay Kabdwal" width="208" height="238" />
+          <picture>
+            <source srcSet="/Abhay.webp" type="image/webp" />
+            <img src="/Abhay.jpg" alt="Abhay Kabdwal" width="208" height="238"
+              fetchpriority="high" decoding="async" />
+          </picture>
         </div>
         <div className="hero-copy">
           <div className="eyebrow">RESEARCH / PRIVACY / SYSTEMS</div>

@@ -6,6 +6,7 @@ import Research from './pages/Research.jsx';
 import Background from './pages/Background.jsx';
 import Skills from './pages/Skills.jsx';
 import Contact from './pages/Contact.jsx';
+import NotFound from './pages/NotFound.jsx';
 
 const nav = [
   { to: '/', label: 'about', end: true },
@@ -26,14 +27,14 @@ const titles = {
 
 export default function App() {
   const { pathname } = useLocation();
-  const cwd = paths[pathname] || 'about';
+  const cwd = paths[pathname] || '404';
   const mainRef = useRef(null);
   const didMount = useRef(false);
   const [announce, setAnnounce] = useState('');
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    setAnnounce(`${titles[pathname] || 'Page'} — loaded`);
+    setAnnounce(`${titles[pathname] || 'Page not found'} — loaded`);
     // Move focus to the content region on navigation (skip the first load).
     // preventScroll keeps our scrollTo(0, 0) from being overridden, which would
     // otherwise tuck the page heading under the sticky header.
@@ -63,14 +64,14 @@ export default function App() {
       </header>
 
       <main id="main" ref={mainRef} tabIndex={-1} key={pathname}
-        className="fade-in" aria-label={titles[pathname]}>
+        className="fade-in" aria-label={titles[pathname] || 'Page not found'}>
         <Routes>
           <Route path="/" element={<About />} />
           <Route path="/research" element={<Research />} />
           <Route path="/background" element={<Background />} />
           <Route path="/skills" element={<Skills />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<About />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
 
