@@ -3,7 +3,7 @@ import { PageHeader, Prompt, Entry, Seo } from '../components.jsx';
 
 export default function Background() {
   return (
-    <div className="page">
+    <div className="page cols split">
       <Seo
         title="Education, Projects & Honors · Abhay Kabdwal"
         description="Abhay Kabdwal's education (IIT Delhi, University of Delhi, BHU), past research projects, and honors including UGC NET JRF and GATE."
@@ -15,7 +15,7 @@ export default function Background() {
         title="Education, Projects & Honors"
       />
 
-      <section className="subsection">
+      <section className="pane subsection">
         <Prompt>cat education.txt</Prompt>
         <h2><span className="sec-num">§ 02.1</span>Education</h2>
         <Entry date="Jul 2026 —" title="Ph.D., Computer Science and Engineering" meta="Indian Institute of Technology Delhi">
@@ -30,7 +30,7 @@ export default function Background() {
         </Entry>
       </section>
 
-      <section className="subsection">
+      <section className="pane subsection">
         <Prompt>ls -l projects/ <small># <a href="https://drive.google.com/drive/folders/1BZ5m5t08Fws3e8CtWT7PkkUBqqhvIDdx?usp=drive_link">all reports</a></small></Prompt>
         <h2><span className="sec-num">§ 02.2</span>Past Research Projects</h2>
         <Entry date={<><i>[1]</i>Spring 2026</>} title="Quantum Encoding for Image Compression" meta="With Dr. Om Pal, University of Delhi">
@@ -50,7 +50,7 @@ export default function Background() {
         </Entry>
       </section>
 
-      <section className="subsection">
+      <section className="pane subsection">
         <Prompt>cat honors.txt</Prompt>
         <h2><span className="sec-num">§ 02.3</span>Honors & Awards</h2>
         <Entry date="2025" title="UGC NET, Junior Research Fellowship">

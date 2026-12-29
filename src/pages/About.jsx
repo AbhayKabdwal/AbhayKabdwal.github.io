@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Prompt, TypeLine, Seo } from '../components.jsx';
 
 export default function About() {
@@ -10,14 +9,16 @@ export default function About() {
         description="Abhay Kabdwal, PhD scholar in Computer Science and Engineering at IIT Delhi. Research on mixnets, VPN auditing and anonymity systems."
         path="/"
       />
-      <Prompt>man abhay</Prompt>
-      <div className="manual"><span>ABHAY</span><span>Academic Manual</span><span>ABHAY</span></div>
+      <header className="pane manual-head">
+        <Prompt>man abhay</Prompt>
+        <div className="manual"><span>ABHAY</span><span>Academic Manual</span><span>ABHAY</span></div>
+      </header>
 
-      <section className="hero">
+      <section className="pane hero">
         <div className="portrait-frame">
           <picture>
             <source srcSet="/Abhay.webp" type="image/webp" />
-            <img src="/Abhay.jpg" alt="Abhay Kabdwal" width="208" height="238"
+            <img src="/Abhay.jpg" alt="Abhay Kabdwal" width="440" height="587"
               fetchpriority="high" decoding="async" />
           </picture>
         </div>
@@ -33,17 +34,18 @@ export default function About() {
           </p>
           <div className="actions">
             <a className="button" href="/Resume_Abhay.pdf">Curriculum Vitae (PDF)</a>
-            <Link className="button ghost" to="/research">cd research/ →</Link>
           </div>
         </div>
       </section>
 
-      <p className="bio">
-        I am a PhD scholar at IIT Delhi, under supervision of Prof. Piyush Kumar Sharma (IIT Delhi) and
-        Prof. Devashish Gosain (IIT Bombay), where I study how anonymous communication systems like Mixnets,
-        TOR and VPNs can be attacked, measured and audited. I came to this area from quantum machine learning,
-        cryptography and image processing, which shaped how I think about data security.
-      </p>
+      <div className="pane bio-pane">
+        <p className="bio">
+          I am a PhD scholar at IIT Delhi, under supervision of Prof. Piyush Kumar Sharma (IIT Delhi) and
+          Prof. Devashish Gosain (IIT Bombay), where I study how anonymous communication systems like Mixnets,
+          TOR and VPNs can be attacked, measured and audited. I came to this area from quantum machine learning,
+          cryptography and image processing, which shaped how I think about data security.
+        </p>
+      </div>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { ThemeToggle } from './components.jsx';
+import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { Prompt, ThemeToggle } from './components.jsx';
 import About from './pages/About.jsx';
 import Research from './pages/Research.jsx';
 import Background from './pages/Background.jsx';
@@ -16,6 +16,15 @@ const nav = [
   { to: '/contact', label: 'contact' },
 ];
 
+// The `cd` line that ends each page: walks the pages in order, then back home.
+const nextPage = {
+  '/': { to: '/research', label: 'cd research/' },
+  '/research': { to: '/background', label: 'cd background/' },
+  '/background': { to: '/skills', label: 'cd skills/' },
+  '/skills': { to: '/contact', label: 'cd contact/' },
+  '/contact': { to: '/', label: 'cd ~' },
+};
+
 const paths = { '/': 'about', '/research': 'research', '/background': 'background', '/skills': 'skills', '/contact': 'contact' };
 const titles = {
   '/': 'About',
@@ -28,7 +37,9 @@ const titles = {
 export default function App() {
   const { pathname } = useLocation();
   const cwd = paths[pathname] || '404';
+  const next = nextPage[pathname];
   const mainRef = useRef(null);
+  const navRef = useRef(null);
   const didMount = useRef(false);
   const [announce, setAnnounce] = useState('');
 
@@ -42,6 +53,9 @@ export default function App() {
       mainRef.current.focus({ preventScroll: true });
     }
     didMount.current = true;
+    // On very narrow screens the window list scrolls; keep the current page visible.
+    const active = navRef.current?.querySelector('.active');
+    if (active) navRef.current.scrollLeft = active.offsetLeft - 24;
   }, [pathname]);
 
   return (
@@ -49,11 +63,10 @@ export default function App() {
       <a className="skip-link" href="#main">Skip to content</a>
       <header>
         <div className="titlebar">
-          <span className="dot red" /><span className="dot amber" /><span className="dot green" />
           <span className="path">abhay@iitd: ~/{cwd}</span>
           <ThemeToggle />
         </div>
-        <nav aria-label="Sections">
+        <nav ref={navRef} aria-label="Sections">
           {nav.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end}
               className={({ isActive }) => (isActive ? 'active' : '')}>
@@ -64,7 +77,7 @@ export default function App() {
       </header>
 
       <main id="main" ref={mainRef} tabIndex={-1} key={pathname}
-        className="fade-in" aria-label={titles[pathname] || 'Page not found'}>
+        aria-label={titles[pathname] || 'Page not found'}>
         <Routes>
           <Route path="/" element={<About />} />
           <Route path="/research" element={<Research />} />
@@ -73,6 +86,12 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
+
+        {next && (
+          <nav className="pane next-page" aria-label="Next page">
+            <Prompt><Link className="button ghost" to={next.to}>{next.label} →</Link></Prompt>
+          </nav>
+        )}
       </main>
 
       <footer>

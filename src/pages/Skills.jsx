@@ -5,7 +5,7 @@ const skills = ['Python', 'C++', 'JavaScript', 'Git', 'Linux', 'LaTeX', 'Flask',
 
 export default function Skills() {
   return (
-    <div className="page">
+    <div className="page cols split">
       <Seo
         title="Skills · Abhay Kabdwal"
         description="Technical toolkit, teaching and service, and coursework of Abhay Kabdwal, PhD scholar at IIT Delhi."
@@ -17,7 +17,7 @@ export default function Skills() {
         title="Skills"
       />
 
-      <section className="subsection">
+      <section className="pane subsection">
         <Prompt>echo $TOOLKIT</Prompt>
         <h2><span className="sec-num">§ 03.1</span>Toolkit</h2>
         <div className="skills">
@@ -25,7 +25,7 @@ export default function Skills() {
         </div>
       </section>
 
-      <section className="subsection">
+      <section className="pane subsection">
         <Prompt>cat service.txt</Prompt>
         <h2><span className="sec-num">§ 03.2</span>Teaching & Service</h2>
         <Entry date="2024 —" title="Website Committee Member" meta="Department of Computer Science, University of Delhi">
@@ -36,7 +36,7 @@ export default function Skills() {
         </Entry>
       </section>
 
-      <section className="subsection">
+      <section className="pane subsection">
         <Prompt>cat misc.txt</Prompt>
         <h2><span className="sec-num">§ 03.3</span>Also</h2>
         <Entry date="Courses" title="Machine Learning Specialization" meta="deeplearning.ai (Coursera)" />

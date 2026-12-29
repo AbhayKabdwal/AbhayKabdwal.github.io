@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export const EMAIL = 'abhaykabdwal.work@gmail.com';
@@ -39,6 +39,17 @@ export function Prompt({ children }) {
   return <p className="prompt"><b>abhay@iitd</b>:~$ <span>{children}</span></p>;
 }
 
+const THEME_COLOR = { dark: '#6ea0ee', light: '#234796' };
+
+// Single place that changes the theme, so the toggle, the `theme` command and
+// the browser chrome colour never disagree.
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  upsertMeta('name', 'theme-color', THEME_COLOR[theme]);
+  try { localStorage.setItem('theme', theme); } catch (e) { /* noop */ }
+  window.dispatchEvent(new CustomEvent('themechange', { detail: theme }));
+}
+
 export function ThemeToggle() {
   const [theme, setTheme] = useState(() => {
     if (typeof document !== 'undefined') {
@@ -47,12 +58,14 @@ export function ThemeToggle() {
     return 'dark';
   });
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', theme);
-    try { localStorage.setItem('theme', theme); } catch (e) { /* noop */ }
-  }, [theme]);
+    const onChange = (event) => setTheme(event.detail);
+    window.addEventListener('themechange', onChange);
+    applyTheme(theme);
+    return () => window.removeEventListener('themechange', onChange);
+  }, []);
   const next = theme === 'dark' ? 'light' : 'dark';
   return (
-    <button type="button" className="theme-toggle" onClick={() => setTheme(next)}
+    <button type="button" className="theme-toggle" onClick={() => applyTheme(next)}
       aria-label={`Switch to ${next} mode`} title={`Switch to ${next} mode`}>
       <span className="theme-glyph" aria-hidden="true">{theme === 'dark' ? '☾' : '☀'}</span>
       <span className="theme-text">{next}</span>
@@ -62,7 +75,7 @@ export function ThemeToggle() {
 
 export function PageHeader({ command, number, title, lead }) {
   return (
-    <header className="page-head">
+    <header className="pane page-head">
       <Prompt>{command}</Prompt>
       <h2 className="page-title">{number && <span className="sec-num">§ {number}</span>}{title}</h2>
       {lead && <p className="lead">{lead}</p>}
@@ -144,6 +157,7 @@ export function TypeLine() {
 // Terminal command box — type a page name to jump, or a link name to open.
 export function CommandLine() {
   const navigate = useNavigate();
+  const inputRef = useRef(null);
   const [value, setValue] = useState('');
   const [response, setResponse] = useState('');
   const routes = { about: '/', research: '/research', background: '/background', skills: '/skills', contact: '/contact' };
@@ -160,17 +174,16 @@ export function CommandLine() {
     } else if (command === 'theme') {
       const root = document.documentElement;
       const nextTheme = (root.getAttribute('data-theme') === 'dark') ? 'light' : 'dark';
-      root.setAttribute('data-theme', nextTheme);
-      try { localStorage.setItem('theme', nextTheme); } catch (e) { /* noop */ }
+      applyTheme(nextTheme);
       setResponse(`switched to ${nextTheme} mode`);
     } else if (routes[command]) { setResponse(`jumping to ${command}…`); navigate(routes[command]); }
     else if (external[command]) { setResponse(`opening ${command}…`); window.open(external[command], '_blank', 'noopener'); }
     else setResponse(`command not found: ${command}. Type help.`);
   }
   return (
-    <div className="command-box">
+    <div className="pane command-box" onClick={() => inputRef.current?.focus()}>
       <label htmlFor="command"><Prompt> </Prompt></label>
-      <input id="command" value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={run}
+      <input id="command" ref={inputRef} value={value} onChange={(e) => setValue(e.target.value)} onKeyDown={run}
         autoComplete="off" spellCheck="false" placeholder="try: help" aria-label="Terminal command" />
       <div className="command-response" aria-live="polite">{response}</div>
     </div>
