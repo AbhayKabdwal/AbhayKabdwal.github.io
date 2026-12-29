@@ -1,14 +1,11 @@
 import React from 'react';
 import { Prompt, TypeLine, Seo } from '../components.jsx';
+import { seo } from '../seo.js';
 
 export default function About() {
   return (
     <div className="page intro">
-      <Seo
-        title="Abhay Kabdwal | Privacy and Anonymity Systems"
-        description="Abhay Kabdwal, PhD scholar in Computer Science and Engineering at IIT Delhi. Research on mixnets, VPN auditing and anonymity systems."
-        path="/"
-      />
+      <Seo {...seo.about} />
       <header className="pane manual-head">
         <Prompt>man abhay</Prompt>
         <div className="manual"><span>ABHAY</span><span>Academic Manual</span><span>ABHAY</span></div>

@@ -1,16 +1,13 @@
 import React from 'react';
 import { PageHeader, Prompt, Entry, Seo } from '../components.jsx';
+import { seo } from '../seo.js';
 
 const skills = ['Python', 'C++', 'JavaScript', 'Git', 'Linux', 'LaTeX', 'Flask', 'HTML/CSS', 'DBMS'];
 
 export default function Skills() {
   return (
     <div className="page cols split">
-      <Seo
-        title="Skills · Abhay Kabdwal"
-        description="Technical toolkit, teaching and service, and coursework of Abhay Kabdwal, PhD scholar at IIT Delhi."
-        path="/skills"
-      />
+      <Seo {...seo.skills} />
       <PageHeader
         command="cat skills.txt"
         number="03"
